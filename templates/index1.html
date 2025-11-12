@@ -1,0 +1,366 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasallik Haqida Anketa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px gray;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #004080;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: left;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #004080;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            border-radius: 5px;
+            width: 100%; /* Make button the same width as input fields */
+        }
+        button:hover {
+            background-color: #002d5a;
+        }
+        .error, .success {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+            width: 100%; /* Make success message the same width */
+            text-align: center;
+        }
+        @media (min-width: 600px) {
+            label {
+                text-align: left;
+            }
+        }
+        input, textarea, select {
+    width: 100%; /* Kengligi formaning to‘liq kengligi */
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box; /* Elementlar chetlarini o'lchashda padding hisobga olinadi */
+    height: 40px; /* Barcha inputlar va selectlar uchun bir xil balandlik */
+}
+
+textarea {
+    height: 80px; /* Matn maydonlari uchun standart balandlik */
+    resize: none; /* Foydalanuvchilar o‘lchamini o‘zgartira olmaydi */
+}
+
+    </style>
+</head>
+<body style="color: #002d5a;">
+  
+
+<div class="container">
+
+    <h2>Jarrohlik amaliyoti (operatsiya) o‘tkazgan bemorlarning holatini o‘rganish bo‘yicha so‘rovnoma </h2>
+
+    <form id="anketaForm" action="/send2/" method="POST">
+
+        {% csrf_token %}
+
+        
+        <label for="name">1. F.I.Sh.</label>
+        <input type="text" name="F_I_Sh" id="name" placeholder="Ismingizni kiriting" class="formbold-form-input" required  />
+
+        <label for="region">2. Viloyati</label>
+        <select id="region" name="Viloyati"  class="formbold-form-input" onchange="updateDistricts()">
+            <option value="" disabled selected>Viloyatni tanlang</option>
+            <option value="Andijon">Andijon</option>
+            <option value="Fargona">Farg'ona</option>
+            <option value="Namangan">Namangan</option>
+        </select>
+
+        <label for="district">3. Tumani</label>
+        <select id="district" name="Tumani" required>
+            <option value="">Tumanni tanlang</option>
+        </select> 
+
+        <label for="gender">4. Jinsingiz</label>
+        <select id="gender" name="Jinsingiz"  required>
+            <option value="" disabled selected>Tanlang</option>
+            <option value="Erkak">Erkak</option>
+            <option value="Ayol">Ayol</option>
+        </select>
+
+
+        <label for="gender">5. Kasbingiz </label>
+        <select id="gender" name="Kasbingiz" required>
+            <option value="" disabled selected>Tanlang</option>
+            <option value="Taksist">Taksist</option>
+            <option value="Bankir">Bankir</option>
+            <option value="O‘qituvchi">O‘qituvchi</option>
+            <option value="Talaba">Talaba</option>
+            <option value="Fermer">Fermer</option>
+            <option value="Duradgor">Duradgor</option>
+            <option value="Sotuvchi">Sotuvchi</option>
+            <option value="Uy bekasi">Uy bekasi</option>
+            <option value="Cho‘pon">Cho‘pon</option>
+            <option value="Qassob">Qassob</option>
+            <option value="Tibbiyot xodimi">Tibbiyot xodimi</option>
+            <option value="Ko‘nchi">Ko‘nchi</option>
+            <option value="Sog‘uvchi">Sog‘uvchi</option>
+            <option value="Zoomagazin ishchisi">Zoomagazin ishchisi</option>
+            <option value="Hayvonot bog‘i ishchisi">Hayvonot bog‘i ishchisi</option>
+            <option value="Boshqa kasb">Boshqa kasb</option>
+        </select>
+
+
+        <!-- <label for="age">2. Yoshingiz:</label>
+        <input type="number" name="Yoshingiz" id="age" placeholder="Yoshingiz kiriting" class="formbold-form-input" required > -->
+
+        
+
+      
+
+        
+        <label for="gender">6. Operatsiyadan keyin o‘zingizni qoniqarli his qilyapsizmi?</label>
+        <select id="gender" name="Operatsiyadan_keyin_ozingizni_qoniqarli_his_qilyapsizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">7. Operatsiyadan keyingi davrda holsizlik, bosh og‘rig‘i, titrash bilan tana haroratining oshishi, noqulaylik hissi, lohaslik singari holatlar paydo bo‘ldimi?</label>
+        <select id="gender" name="Operatsiyadan_keyingi_davrda_holsizlik_bosh_ogrigi_titrash_bilan_tana_haroratining_oshishi_noqulaylik_hissi_lohaslik_singari_holatlar_paydo_boldimi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">8. Operatsiya vaqtida sizga drenaj naycha qo‘yilganmi?</label>
+        <select id="gender" name="Operatsiya_vaqtida_sizga_drenaj_naycha_qoyilganmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">9. Drenaj naychadan ajralayotgan suyuqlik miqdori va xarakterini nazorat qilyapsizmi?</label>
+        <select id="gender" name="Drenaj_naychadan_ajralayotgan_suyuqlik_miqdori_va_xarakterini_nazorat_qilyapsizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">10. Drenaj naychasida ajralayotgan suyuqlik davomiyligiga e’tibor berdingizmi?</label>
+        <select id="gender" name="Drenaj_naychasida_ajralayotgan_suyuqlik_davomiyligiga_etibor_berdingizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">11. Agar mutaxassis tavsiya qilgan bo‘lsa, drenaj naychani vaqti vaqti bilan antiseptik eritmalar bilan yuvishni unutmadingizmi?</label>
+        <select id="gender" name="Agar_mutaxassis_tavsiya_qilgan_bolsa_drenaj_naychani_vaqti_vaqti_bilan_antiseptik_eritmalar_bilan_yuvishni_unutmadingizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">12. Drenaj naychalari ishlamay qolgan holatlar bo‘ldimi?</label>
+        <select id="gender" name="Drenaj_naychalari_ishlamay_qolgan_holatlar_boldimi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+        <label for="gender">13. Drenaj naychalari ishlamay qolgan holatda tibbiy yordamga o‘z vaqtida murojaat qildingizmi?</label>
+        <select id="gender" name="Drenaj_aychalari_ishlamay_qolgan_holatda_tibbiy_yordamga_oz_vaqtida_murojaat_qildingizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">14. Drenaj naychalari ishlamay qolgan holatda tana haroratingiz ko‘tarildimi?</label>
+        <select id="gender" name="Drenaj_naychalari_ishlamay_qolgan_holatda_tana_haroratingiz_kotarildimi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+
+        <label for="gender">15. Drenaj naychalari ishlamay qolgan holatda UTT, rentgenologik tekshiruv o‘tkazildimi?</label>
+        <select id="gender" name="Drenaj_naychalari_ishlamay_qolgan_holatda_UTT_rentgenologik_tekshiruv_otkazildimi" required >
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">16. Operatsiyagacha bo‘lgan davrda antiparazitar terapiya qabul qilganmisiz?</label>
+        <select id="gender" name="Operatsiyagacha_bolgan_davrda_antiparazitar_terapiya_qabul_qilganmisiz" required>
+            <option value=""disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">17.  Operatsiyadan keyingi davrda qancha vaqt siz antiparazitar preparatlar qabul qilgansiz?</label>
+        <select id="gender" name="Operatsiyadan_keyingi_davrda_qancha_vaqt_siz_antiparazitar_preparatlar_qabul_qilgansiz" required>
+            <option value=""disabled selected >Tanlang</option>
+            <option value="7-14 kun">7-14 kun</option>
+            <option value="21-30 kun">21-30 kun</option>
+            <option value="30-48 kun ">30-48 kun </option>
+            <option value="3-6 oy  ">3-6 oy  </option>
+        </select>
+
+        <label for="gender">18. Operatsiyadan keyingi davrda profilaktik nazorat tekshiruvi o‘tkazildimi (UTT, laboratoriya tahlillar, flyuorografiya, rentgenologik tekshiruv)?</label>
+        <select id="gender" name="Operatsiyadan_keyingi_davrda_profilaktik_nazorat_tekshiruvi_otkazildimi_UTT_laboratoriya_tahlillar_flyuorografiya_rentgenologik_tekshiruv" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">19.  Oilangizdan va qarindoshlaringizdan birortasi shu kasallik bo‘yicha operatsiya qilinganmi?</label>
+        <select id="gender" name="Oilangizdan_va_qarindoshlaringizdan_birortasi_shu_kasallik_boyicha_operatsiya_qilinganmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+       
+
+        <!-- <label for="gender">22 Eshitgan bo‘lsanngiz  qanday dozada qabul qilgansiz (albendazol, mebendazol,   vermoks, zentel)?</label>
+        <select id="gender" name="Eshitgan_bolsanngiz_qanday_dozada_qabul_qilgansiz_albendazol_mebendazol_vermoks_zentel" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="1 Tabletka 1 maxal">1 Tabletka 1 maxal</option>
+            <option value="2 Tabletkadan 1 maHal">2 Tabletkadan 1 maxal</option>
+            <option value="1 Tabletka Haftada">1 Tabletka haftada</option>
+            <option value="1 Tabletka oyda">1 Tabletka oyda</option>
+        </select> -->
+
+        <!-- <label for="phone"> Telefon raqamingiz:</label>
+        <input type="tel" id="phone">
+
+        <label for="disease"> Kasallik nomi:</label>
+        <input type="text" id="disease">
+
+        <label for="symptoms"> Simptomlar:</label>
+        <textarea id="symptoms" rows="3"></textarea>
+
+        <label for="treatment"> Davolanish usuli:</label>
+        <textarea id="treatment" rows="3"></textarea> -->
+
+        <p class="error" id="errorMessage"></p>
+        <button type="submit">Yuborish</button>
+        <p class="success" id="successMessage"></p>
+        <button type="submit" ><a style="color: aliceblue;" href="/" >Asosiyga qaytish</a></button>
+
+    </form>
+</div>
+
+<script>
+    function updateDistricts() {
+        const region = document.getElementById("region").value;
+        const districtSelect = document.getElementById("district");
+
+        const districts = {
+            Andijon: [ "Andijon shahri", "Xonobod", "Asaka", "Baliqchi", "Bo'z","Buloqboshi", "Izboskan", "Jalaquduq", "Marhamat","Oltinko'l", "Paxtaobod", "Shahrixon", "Ulug'nor","Xo‘jaobod"],
+
+            Fargona: ["Farg'ona shahri", "Quvasoy", "Marg'ilon", "Beshariq","Bog'dod", "Buvayda", "Dang'ara", "Furqat", "Qo'shtepa","Oltiariq", "Rishton", "Quva", "So'x", "Toshloq","Uchko'prik", "Yozyovon"],
+
+            Namangan: ["Namangan shahri", "Chortoq", "Chust", "Kosonsoy","Mingbuloq", "Norin", "Pop", "To'raqo'rg'on", "Uychi","Uchqo'rg'on", "Yangiqo'rg'on"]
+
+        };
+
+        districtSelect.innerHTML = "<option value=''>Hududni tanlang</option>";
+
+        if (region && districts[region]) {
+            districts[region].forEach(district => {
+                const option = document.createElement("option");
+                option.value = district;
+                option.textContent = district;
+                districtSelect.appendChild(option);
+            });
+        }
+    }
+
+    function validateForm() {
+        let fields = [
+            "name", "surname", "age", "gender", "phone", "disease",
+            "diseaseStart", "duration", "symptoms", "treatment",
+            "pastDisease", "allergy", "medications", "familyHistory",
+            "activityLevel", "habits", "bloodPressure", "bloodTests",
+            "diet", "additionalInfo", "region", "district"
+        ];
+
+        let isValid = true;
+        let errorMessage = document.getElementById("errorMessage");
+        let successMessage = document.getElementById("successMessage");
+        errorMessage.innerHTML = "";
+        successMessage.innerHTML = "";
+
+        for (let i = 0; i < fields.length; i++) {
+            let field = document.getElementById(fields[i]);
+            if (field.value.trim() === "") {
+                isValid = false;
+                errorMessage.innerHTML = "Iltimos, barcha maydonlarni to‘ldiring!";
+                break;
+            }
+        }
+
+        if (isValid) {
+            successMessage.innerHTML = "Jonatildi!";
+            document.getElementById("anketaForm").reset();
+        }
+    }
+</script>
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>
+       Barcha Huquqlar Himoyalangan. <br> Qo`shimcha savol va takliflar uchun,
+      <a href="https://www.linkedin.com/in/mukhammadrizooff/" target="_blank" >@abbosbekreshidov396</a>
+       <br> 
+    </p>
+  </div>
+</footer>
+</body>
+</html>

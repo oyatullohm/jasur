@@ -1,0 +1,396 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasallik Haqida Anketa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px gray;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #004080;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: left;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #004080;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            border-radius: 5px;
+            width: 100%; /* Make button the same width as input fields */
+        }
+        button:hover {
+            background-color: #002d5a;
+        }
+        .error, .success {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+            width: 100%; /* Make success message the same width */
+            text-align: center;
+        }
+        @media (min-width: 600px) {
+            label {
+                text-align: left;
+            }
+        }
+        input, textarea, select {
+    width: 100%; /* Kengligi formaning to‘liq kengligi */
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box; /* Elementlar chetlarini o'lchashda padding hisobga olinadi */
+    height: 40px; /* Barcha inputlar va selectlar uchun bir xil balandlik */
+}
+
+textarea {
+    height: 80px; /* Matn maydonlari uchun standart balandlik */
+    resize: none; /* Foydalanuvchilar o‘lchamini o‘zgartira olmaydi */
+}
+
+    </style>
+</head>
+<body style="color: #002d5a;">
+  
+
+<div class="container">
+
+    <h2>Exinokokkozda sanitariya-gigiyena  holatini o‘rganish bo‘yicha so‘rovnoma</h2>
+
+    <form id="anketaForm" action="/send1/" method="POST">
+
+        {% csrf_token %}
+
+        
+        <label for="name">1. F.I.Sh.</label>
+        <input type="text" name="F_I_Sh" id="name" placeholder="Ismingizni kiriting" class="formbold-form-input" required  />
+
+        <label for="region">2. Viloyati</label>
+        <select id="region" name="Viloyati"  class="formbold-form-input" onchange="updateDistricts()">
+            <option value="" disabled selected>Viloyatni tanlang</option>
+            <option value="Andijon">Andijon</option>
+            <option value="Fargona">Farg'ona</option>
+            <option value="Namangan">Namangan</option>
+        </select>
+
+        <label for="district">3. Tumani</label>
+        <select id="district" name="Tumani" required>
+            <option value="">Tumanni tanlang</option>
+        </select> 
+
+        <label for="gender">4. Jinsingiz</label>
+        <select id="gender" name="Jinsingiz"  required>
+            <option value="" disabled selected>Tanlang</option>
+            <option value="Erkak">Erkak</option>
+            <option value="Ayol">Ayol</option>
+        </select>
+
+
+        <label for="gender">5. Kasbingiz </label>
+        <select id="gender" name="Kasbingiz" required>
+            <option value="" disabled selected>Tanlang</option>
+            <option value="Taksist">Taksist</option>
+            <option value="Bankir">Bankir</option>
+            <option value="O‘qituvchi">O‘qituvchi</option>
+            <option value="Talaba">Talaba</option>
+            <option value="Fermer">Fermer</option>
+            <option value="Duradgor">Duradgor</option>
+            <option value="Sotuvchi">Sotuvchi</option>
+            <option value="Uy bekasi">Uy bekasi</option>
+            <option value="Cho‘pon">Cho‘pon</option>
+            <option value="Qassob">Qassob</option>
+            <option value="Tibbiyot hodim">Tibbiyot hodim</option>
+            <option value="Ko‘nchi">Ko‘nchi</option>
+            <option value="Sog‘uvchi">Sog‘uvchi</option>
+            <option value="Zoomagazin ishchisi">Zoomagazin ishchisi</option>
+            <option value="Hayvonot bog‘i ishchisi">Hayvonot bog‘i ishchisi</option>
+            <option value="Boshqa kasb">Boshqa kasb</option>
+        </select>
+
+
+        <!-- <label for="age">2. Yoshingiz:</label>
+        <input type="number" name="Yoshingiz" id="age" placeholder="Yoshingiz kiriting" class="formbold-form-input" required > -->
+
+        
+
+      
+
+        
+        <label for="gender">6. Exinokokkoz haqida tushuncha, tasavvurga egamisiz?</label>
+        <select id="gender" name="Exinokokkoz_haqida_tushuncha_tasavvurga_egamisiz" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">7. Siz hayvonlar bilan tez-tez muomalada bo‘lasizmi: it boqish (bog‘langan, erkin, uyda bo‘ladi)?</label>
+        <select id="gender" name="Siz_hayvonlar_bilan_tez_tez_muomalada_bolasizmi_it_boqish_boglangan_erkin_uyda_boladi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">8. Xonadoningizda uy hayvonlari bormi?</label>
+        <select id="gender" name="Xonadoningizda_uy_hayvonlari_bormi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Chorva hayvonlari">Chorva hayvonlari</option>
+            <option value="It va mushuk">It va mushuk</option>
+        </select>
+        
+
+        <label for="gender">9. Yashash joyingizdagi suv ta’minoti qanday?</label>
+        <select id="gender" name="Yashash_joyingizdagi_suv_taminoti_qanday" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Suv quviri">Suv quviri</option>
+            <option value="Quduq">Quduq</option>
+            <option value="Parmalash yo‘li bilan olib kelingan suv yo‘li">Parmalash yo‘li bilan olib kelingan suv yo‘li</option>
+            <option value="Ulangan suv">Ulangan suv</option>
+            <option value="Ochiq oqova suv">Ochiq oqova suv</option>
+        </select>
+        
+
+        <label for="gender">10. Yashash joyingizda Axlatni yo‘qotish qaysi tizimlari mavjud?</label>
+        <select id="gender" name="Yashash_joyingizda_Axlatni_yoqotish_qaysi_tizimlari_mavjud" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Axlatni tortadigan quvur">Axlatni tortadigan quvur</option>
+            <option value="Axlatni olib ketishga mo‘ljallangan quti">Axlatni olib ketishga mo‘ljallangan quti</option>
+            <option value="Axlat yig‘ish qutisi">Axlat yig‘ish qutisi</option>
+        </select>
+        
+
+        <label for="gender">11. Shahar tashqarisida tomorqa mavjudmi?</label>
+        <select id="gender" name="Shahar_tashqarisida_tomorqa_mavjudmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+
+        <label for="gender">12. Uy xo‘jaligida hayvon boqish qoidalariga amal qilasizmi, atrof muhit ifloslanishini oldini olasizmi?</label>
+        <select id="gender" name="Uy_xojaligida_hayvon_boqish_qoidalariga_amal_qilasizmi_atrof_muhit_ifloslanishini_oldini_olasizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+        <label for="gender">13. Hayvonlarni parvarishlashdan keyin shaxsiy gigiyenaga amal qilasizmi?</label>
+        <select id="gender" name="Hayvonlarni_parvarishlashdan_keyin_shaxsiy_gigiyenaga_amal_qilasizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">14. Oilangizda shaxsiy gigiyena qoidalari haqida suhbatlashasizmi?</label>
+        <select id="gender" name="Oilangizda_shaxsiy_gigiyena_qoidalari_haqida_suhbatlashasizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+
+        <label for="gender">15. Ko‘pincha qaynatilgan yoki qaynatilmagan suv va xom sut ishlatasizmi?</label>
+        <select id="gender" name="Kopincha_qaynatilgan_yoki_qaynatilmagan_suv_va_xom_sut_ishlatasizmi" required >
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">16. Yaxshi yuvilgan sabzavot, meva, ko‘katlar, qulupnoy va yer tutlaridan foydalanasizmi?</label>
+        <select id="gender" name="Yaxshi_yuvilgan_sabzavot_meva_kokatlar_qulupnoy_va_yer_tutlaridan_foydalanasizmi" required>
+            <option value=""disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">17. Ko‘pincha go‘sht mahsulotlarini qo‘llaysizmi?</label>
+        <select id="gender" name="Kopincha_gosht_mahsulotlarini_qollaysizmi" required>
+            <option value=""disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">18. Ko‘kat va mevalar terganingizdan keyin, ovqatlanishdan oldin shaxsiy gigyenaga amal qilasizmi?</label>
+        <select id="gender" name="Kokat_va_mevalar_terganingizdan_keyin_ovqatlanishda_oldin_shaxsiy_gigyenaga_amal_qilasizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">19. Yer qazish va uy hayvonlarini parvarish qilish paytida chang yuqori bo‘lganligi sababli  doka niqoblar va respiratorlardan foydalanasizmi?</label>
+        <select id="gender" name="Yer_qazish_va_uy_hayvonlarini_parvarish_qilish_paytida_chang_yuqori_bolganligi_sababli_doka_niqoblar_va_respiratorlardan_foydalanasizmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+        <label for="gender">20. Immunologik tahlil haqida eshtiganmisiz? Masalan (Ig G) exinokokka?</label>
+        <select id="gender" name="Immunologik_tahlil_haqida_eshtiganmisiz_Masalan_Ig_G_exinokokka" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+
+        <label for="gender">21. Antiparazitar vositalar haqida eshtiganmisiz?</label>
+        <select id="gender" name="Antiparazitar_vositalar_haqida_eshtiganmisiz" required>
+            <option value=""disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+
+
+        <label for="gender">22. Eshitgan bo‘lsanngiz  qanday dozada qabul qilgansiz (albendazol, mebendazol,   vermoks, zentel)?</label>
+        <select id="gender" name="Eshitgan_bolsanngiz_qanday_dozada_qabul_qilgansiz_albendazol_mebendazol_vermoks_zentel" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="1 Tabletka 1 maxal">1 Tabletka 1 maxal</option>
+            <option value="2 Tabletkadan 1 maHal">2 Tabletkadan 1 maxal</option>
+            <option value="1 Tabletka Haftada">1 Tabletka haftada</option>
+            <option value="1 Tabletka oyda">1 Tabletka oyda</option>
+        </select>
+
+        <label for="gender">23. Oila a’zolaringizdan kimdir exinokokk xastaligi bilan og'riganmi?</label>
+        <select id="gender" name="Oila_azolaringizdan_kimdir_exinokokk_xastaligi_bilan_ogriganmi" required>
+            <option value="" disabled selected >Tanlang</option>
+            <option value="Ha">Ha</option>
+            <option value="Yo`q">Yo`q</option>
+        </select>
+        
+        
+        <!-- <label for="phone"> Telefon raqamingiz:</label>
+        <input type="tel" id="phone">
+
+        <label for="disease"> Kasallik nomi:</label>
+        <input type="text" id="disease">
+
+        <label for="symptoms"> Simptomlar:</label>
+        <textarea id="symptoms" rows="3"></textarea>
+
+        <label for="treatment"> Davolanish usuli:</label>
+        <textarea id="treatment" rows="3"></textarea> -->
+
+        <p class="error" id="errorMessage"></p>
+        <button type="submit">Yuborish</button>
+        <p class="success" id="successMessage"></p>
+        <button type="submit" ><a style="color: aliceblue;" href="/" >Asosiyga qaytish</a></button>
+
+
+    </form>
+</div>
+
+<script>
+    function updateDistricts() {
+        const region = document.getElementById("region").value;
+        const districtSelect = document.getElementById("district");
+
+        const districts = {
+            Andijon: [ "Andijon shahri", "Xonobod", "Asaka", "Baliqchi", "Bo'z","Buloqboshi", "Izboskan", "Jalaquduq", "Marhamat","Oltinko'l", "Paxtaobod", "Shahrixon", "Ulug'nor","Xo‘jaobod"],
+
+            Fargona: ["Farg'ona shahri", "Quvasoy", "Marg'ilon", "Beshariq","Bog'dod", "Buvayda", "Dang'ara", "Furqat", "Qo'shtepa","Oltiariq", "Rishton", "Quva", "So'x", "Toshloq","Uchko'prik", "Yozyovon"],
+
+            Namangan: ["Namangan shahri", "Chortoq", "Chust", "Kosonsoy","Mingbuloq", "Norin", "Pop", "To'raqo'rg'on", "Uychi","Uchqo'rg'on", "Yangiqo'rg'on"]
+
+        };
+
+        districtSelect.innerHTML = "<option value=''>Hududni tanlang</option>";
+
+        if (region && districts[region]) {
+            districts[region].forEach(district => {
+                const option = document.createElement("option");
+                option.value = district;
+                option.textContent = district;
+                districtSelect.appendChild(option);
+            });
+        }
+    }
+
+    function validateForm() {
+        let fields = [
+            "name", "surname", "age", "gender", "phone", "disease",
+            "diseaseStart", "duration", "symptoms", "treatment",
+            "pastDisease", "allergy", "medications", "familyHistory",
+            "activityLevel", "habits", "bloodPressure", "bloodTests",
+            "diet", "additionalInfo", "region", "district"
+        ];
+
+        let isValid = true;
+        let errorMessage = document.getElementById("errorMessage");
+        let successMessage = document.getElementById("successMessage");
+        errorMessage.innerHTML = "";
+        successMessage.innerHTML = "";
+
+        for (let i = 0; i < fields.length; i++) {
+            let field = document.getElementById(fields[i]);
+            if (field.value.trim() === "") {
+                isValid = false;
+                errorMessage.innerHTML = "Iltimos, barcha maydonlarni to‘ldiring!";
+                break;
+            }
+        }
+
+        if (isValid) {
+            successMessage.innerHTML = "Jonatildi!";
+            document.getElementById("anketaForm").reset();
+        }
+    }
+</script>
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>
+      &copy; 2025 Yil,
+      <!-- <a href="https://www.linkedin.com/in/mukhammadrizooff/" target="_blank" >@abbosbekreshidov396</a -->
+        Barcha Huquqlar Himoyalangan.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+

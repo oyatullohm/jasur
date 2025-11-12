@@ -1,0 +1,129 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tibbiyot Mavzuli Kartalar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #081229;
+      color: white;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+    nav {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: black;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+      flex: 1;
+    }
+    .card-content h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #1d2d50;
+    }
+    .btn {
+  display: block; 
+  margin: 0 auto 15px; /* avtomatik markazlash */
+  width: 400px;   
+  height: 50px;   
+  line-height: 50px; 
+  background-color: rgb(12, 12, 118);
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+
+    .btn:hover {
+      background-color: #1d2d50;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1> Exinokokkozda sanitariya-gigiyena va 
+      <br>
+      Jarrohlik amaliyoti (operatsiya) o‘tkazgan bemorlarning  
+      <br>
+       Online Anketa
+    </h1>
+  </header>
+
+  <div class="container">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="{% static 'img/foto1.png' %}" alt="Tibbiyot talabalari">
+      <div class="card-content">
+        <h2>Exinokokkozda sanitariya-gigiyena holatini o‘rganish bo‘yicha so‘rovnoma</h2>
+      </div>
+      <a href="/index/" class="btn">RO‘YXATGA OLISH</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img  src="{% static 'img/foto2.png' %}" alt="Huquqbuzarlik oldini olish">
+      <div class="card-content">
+        <h2>Jarrohlik amaliyoti (operatsiya) o‘tkazgan bemorlarning holatini o‘rganish bo‘yicha so‘rovnoma </h2>
+      </div>
+      <a href="/index1/" class="btn">RO‘YXATGA OLISH</a>
+    </div>
+  </div>
+
+  
+
+
+</body>
+</html>
